@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Star / Aiondoge — Herramientas Digitales, Juegos y Servicios</title>
+  <!-- Carga de Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fuente Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            night: '#0b1120',
+            card: '#131c31',
+            gold: '#f5c451',
+            cyanGlow: '#38bdf8',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0b1120;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+
+    /* Fondo sutil con resplandor radial */
+    .hero-glow {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.14), transparent 50%),
+        radial-gradient(circle at 80% 30%, rgba(245, 196, 81, 0.10), transparent 40%);
+    }
+
+    /* Animación suave para el emblema */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    /* Transición para tarjetas */
+    .glass-card {
+      background-color: #131c31;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Scrollbar sutil */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b1120;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #233252;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38bdf8;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-cyan-500/30 selection:text-white">
+
+  <!-- ==================== ENCABEZADO / NAVBAR ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-40 border-b border-slate-800/80 bg-[#0b1120]/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <!-- Logo -->
+      <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900/90 border border-cyan-400/30 shadow-inner">
+          <!-- Emblema SVG pequeño: Luna creciente + Estrella + Circuito -->
+          <svg class="h-7 w-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="navMoonGrad" x1="10" y1="8" x2="50" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#f5c451" />
+              </linearGradient>
+            </defs>
+            <path d="M40 10C28.5 11.2 19.5 21 19.5 32.8C19.5 45.4 29.7 55.5 42.2 55.5C45.3 55.5 48.2 54.9 50.9 53.7C46.3 58.1 40.1 60.8 33.2 60.8C18.8 60.8 7.2 49.2 7.2 34.8C7.2 21.1 17.7 9.9 31.1 8.9C34.2 8.7 37.2 9.1 40 10Z" fill="url(#navMoonGrad)" />
+            <path d="M43 16L45.6 24.4L54 27L45.6 29.6L43 38L40.4 29.6L32 27L40.4 24.4L43 16Z" fill="#f5c451" />
+            <path d="M12 32H16M14 24L18 27M15 43L19 40" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" opacity="0.85" />
+          </svg>
+        </div>
+        <div
+class="leading-tight">
+          <span class="block text-base sm:text-lg font-extrabold tracking-wider text-white">STAR</span>
+          <span class="block text-[10px] sm:text-xs font-semibold tracking-[0.22em] text-gold">AIONDOGE</span>
+        </div>
+      </a>
+
+      <!-- Navegación Desktop -->
+      <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Navegación principal">
+        <a href="#inicio" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-200 transition hover:bg-slate-800/70 hover:text-cyanGlow">Inicio</a>
+        <a href="#herramientas" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-200 transition hover:bg-slate-800/70 hover:text-cyanGlow">Herramientas</a>
+        <a href="#juegos" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-200 transition hover:bg-slate-800/70 hover:text-cyanGlow">Juegos</a>
+        <a href="#servicios" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-200 transition hover:bg-slate-800/70 hover:text-cyanGlow">Servicios</a>
+        <!-- Indicador visual de conexión Firebase (Desktop) -->
+        <span id="firebase-status-desktop" class="hidden items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300" title="Firebase inicializado correctamente">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          Firebase Conectado
+        </span>
+        <a href="#contacto" class="ml-2 rounded-xl bg-gradient-to-r from-cyan-500 to-sky-400 px-4 py-2 text-sm font-semibold text-night shadow-lg shadow-cyan-500/20 transition hover:brightness-110">Contacto</a>
+      </nav>
+
+      <!-- Botón Menú Móvil -->
+      <button id="mobile-menu-btn" type="button" class="inline-flex md:hidden items-center justify-center rounded-xl border border-slate-700 bg-slate-900/80 p-2.5 text-slate-200 transition hover:border-cyan-400/50 hover:text-white" aria-label="Abrir menú" aria-expanded="false">
+        <svg id="menu-icon-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menu-icon-close" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Menú Móvil Desplegable -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-[#0d1526] px-4 pb-5 pt-3">
+      <nav class="flex flex-col gap-1.5">
+        <a href="#inicio" class="mobile-nav-link rounded-xl px-4 py-3 text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-cyanGlow">Inicio</a>
+        <a href="#herramientas" class="mobile-nav-link rounded-xl px-4 py-3 text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-cyanGlow">Herramientas</a>
+        <a href="#juegos" class="mobile-nav-link rounded-xl px-4 py-3 text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-cyanGlow">Juegos</a>
+        <a href="#servicios" class="mobile-nav-link rounded-xl px-4 py-3 text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-cyanGlow">Servicios</a>
+        <!-- Indicador visual de conexión Firebase (Móvil) -->
+        <div id="firebase-status-mobile" class="hidden items-center justify-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-4 py-2.5 text-sm font-semibold text-emerald-300 mt-1">
+          <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Firebase Conectado
+        </div>
+        <a href="#contacto" class="mobile-nav-link mt-2 rounded-xl bg-gradient-to-r from-cyan-500 to-sky-400 px-4 py-3 text-center text-base font-bold text-night">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<!-- ==================== SECCIÓN HERO ==================== -->
+    <section id="inicio" class="hero-glow relative pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col items-center text-center">
+
+          <!-- Emblema SVG Principal -->
+          <div class="animate-float mb-6 sm:mb-8 relative">
+            <div class="absolute inset-0 rounded-full bg-cyan-400/15 blur-3xl"></div>
+            <svg class="relative h-28 w-28 sm:h-36 sm:w-36 drop-shadow-[0_0_24px_rgba(56,189,248,0.28)]" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Emblema de luna creciente y estrella de Star / Aiondoge">
+              <defs>
+                <linearGradient id="heroMoonGrad" x1="28" y1="20" x2="140" y2="155" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38bdf8" />
+                  <stop offset="55%" stop-color="#e2e8f0" />
+                  <stop offset="100%" stop-color="#f5c451" />
+                </linearGradient>
+                <linearGradient id="heroStarGrad" x1="100" y1="45" x2="145" y2="95" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fef08a" />
+                  <stop offset="100%" stop-color="#f5c451" />
+                </linearGradient>
+              </defs>
+
+              <!-- Líneas de circuito laterales -->
+              <g stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" opacity="0.6">
+                <path d="M12 90H34" />
+                <path d="M22 68H42L48 74" />
+                <path d="M22 112H42L48 106" />
+                <path d="M168 90H146" />
+                <path d="M158 68H140L134 74" />
+                <path d="M158 112H140L134 106" />
+              </g>
+              <g fill="#f5c451">
+                <circle cx="12" cy="90" r="2.8" />
+                <circle cx="22" cy="68" r="2.4" />
+                <circle cx="22" cy="112" r="2.4" />
+                <circle cx="168" cy="90" r="2.8" />
+                <circle cx="158" cy="68" r="2.4" />
+                <circle cx="158" cy="112" r="2.4" />
+              </g>
+
+              <!-- Anillo orbital sutil -->
+              <circle cx="90" cy="90" r="68" stroke="rgba(148,163,184,0.18)" stroke-width="1.2" stroke-dasharray="4 6" />
+
+              <!-- Luna creciente principal -->
+              <path d="M112 31C80 34.5 55.5 61.5 55.5 94C55.5 128.5 83.5 156.5 118 156.5C126.5 156.5 134.5 154.8 141.8 151.7C129.2 163.5 112.2 170.8 93.4 170.8C53.6 170.8 21.4 138.6 21.4 98.8C21.4 61 50.4 30.1 87.3 27.1C96 26.4 104.3 27.8 112 31Z" fill="url(#heroMoonGrad)" />
+
+              <!-- Trazos internos de circuito en la luna -->
+              <path d="M48 64C40 78 39 102 47 120" stroke="#0b1120" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+              <circle cx="47" cy="120" r="2.6" fill="#0b1120" opacity="0.7" />
+              <path d="M56 132C66 142 82 149 98 150" stroke="#0b1120" stroke-width="1.8" stroke-linecap="round" opacity="0.5" />
+
+              <!-- Estrella brillante principal -->
+              <path d="M118 46L125.2 69.8L149 77L125.2 84.2L118 108L110.8 84.2L87 77L110.8 69.8L118 46Z" fill="url(#heroStarGrad)" />
+              <circle cx="118" cy="77" r="4.5" fill="#ffffff" />
+
+              <!-- Pequeñas estrellas -->
+              <path d="M144 48L145.6 52.8L150.4 54.4L145.6 56L144 60.8L142.4 56L137.6 54.4L142.4 52.8L144 48Z" fill="#38bdf8" />
+              <circle cx="142" cy="108" r="2.2" fill="#f5c451" opacity="0.9" />
+            </svg>
+          </div>
+
+<!-- Etiqueta superior -->
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-4 py-1.5 text-xs sm:text-sm font-semibold text-gold">
+            <span class="h-2 w-2 rounded-full bg-gold animate-pulse"></span>
+            Ecosistema Digital Star / Aiondoge
+          </div>
+
+          <!-- Título Principal -->
+          <h1 class="max-w-4xl text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+            Herramientas digitales, multimedia y juegos en un solo lugar
+          </h1>
+
+          <!-- Subtítulo -->
+          <p class="mt-5 max-w-2xl text-base sm:text-lg text-slate-300 leading-relaxed">
+            La unión de <strong class="text-gold font-semibold">Star</strong> (entretenimiento, multimedia y comunidad) y <strong class="text-cyanGlow font-semibold">Aiondoge</strong> (desarrollo web y herramientas prácticas para el día a día).
+          </p>
+
+          <!-- Botones de acción principales -->
+          <div class="mt-8 flex w-full flex-col sm:w-auto sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
+            <a href="#herramientas" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-sky-400 px-7 py-3.5 text-base font-bold text-night shadow-lg shadow-cyan-500/25 transition hover:brightness-110">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+              </svg>
+              Explorar Herramientas
+            </a>
+            <a href="#juegos" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-gold/50 bg-gold/10 px-7 py-3.5 text-base font-bold text-gold transition hover:bg-gold hover:text-night">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Jugar Ahora
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN HERRAMIENTAS DIGITALES ==================== -->
+    <section id="herramientas" class="border-t border-slate-800/70 py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 sm:mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-cyanGlow">Utilidad real</span>
+            <h2 class="mt-2 text-2xl sm:text-4xl font-bold text-white">Herramientas Digitales</h2>
+            <p class="mt-2 max-w-xl text-sm sm:text-base text-slate-400">
+              Aplicaciones web ligeras diseñadas para resolver tareas de gestión, inventario y organización comercial desde el móvil o la PC.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          <!-- Tarjeta 1: Ayudante de Bodega Nervis -->
+          <article class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="mb-5 flex items-center justify-between gap-3">
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-500/15 border border-cyan-400/30 text-cyanGlow">
+                  <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                  </svg>
+                </div>
+                <span class="rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 text-xs font-semibold text-emerald-300">Activa</span>
+              </div>
+
+              <h3 class="text-xl sm:text-2xl font-bold text-white">Ayudante de Bodega Nervis</h3>
+              <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+                Herramienta práctica orientada a la gestión de inventario, apoyo en ventas y control diario para bodegas y comercios locales de forma rápida y clara.
+              </p>
+            </div>
+
+            <div class="mt-7 flex flex-col sm:flex-row gap-3">
+              <a
+                href="https://aiondogeapp6.github.io/Ayudante-de-Bodega-Nervis-/?hl=es-MX"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-500 px-4 py-3 text-sm font-bold text-night transition hover:bg-sky-400"
+              >
+                Abrir herramienta
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+              <button
+                type="button"
+                data-preview-url="https://aiondogeapp6.github.io/Ayudante-de-Bodega-Nervis-/?hl=es-MX"
+               
+data-preview-title="Ayudante de Bodega Nervis"
+                class="open-preview-btn flex-1 inline-flex items-center justify-center gap-2 rounded-xl border border-slate-600 bg-slate-800/70 px-4 py-3 text-sm font-semibold text-white transition hover:border-cyan-400/60 hover:bg-slate-800"
+              >
+                <svg class="h-4 w-4 text-cyanGlow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+                Vista previa aquí
+              </button>
+            </div>
+          </article>
+
+          <!-- Tarjeta 2: Calendario Interactivo Tienda Al Brihi -->
+          <article class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="mb-5 flex items-center justify-between gap-3">
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-300">
+                  <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <span class="rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 text-xs font-semibold text-emerald-300">Activa</span>
+              </div>
+
+              <h3 class="text-xl sm:text-2xl font-bold text-white">Calendario Interactivo Tienda Al Brihi</h3>
+              <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+                Solución de organización, fechas clave y seguimiento comercial interactivo diseñada para mantener el ritmo operativo de tu tienda sin complicaciones.
+              </p>
+            </div>
+
+            <div class="mt-7 flex flex-col sm:flex-row gap-3">
+              <a
+                href="https://aiondogeapp6.github.io/Calendario-Interactivo-Tienda-Al-Brihi/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-500 px-4 py-3 text-sm font-bold text-night transition hover:bg-sky-400"
+              >
+                Abrir herramienta
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+              <button
+                type="button"
+                data-preview-url="https://aiondogeapp6.github.io/Calendario-Interactivo-Tienda-Al-Brihi/"
+                data-preview-title="Calendario Interactivo Tienda Al Brihi"
+                class="open-preview-btn flex-1 inline-flex items-center justify-center gap-2 rounded-xl border border-slate-600 bg-slate-800/70 px-4 py-3 text-sm font-semibold text-white transition hover:border-cyan-400/60 hover:bg-slate-800"
+              >
+                <svg class="h-4 w-4 text-cyanGlow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+                Vista previa aquí
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+<!-- ==================== SECCIÓN JUEGOS WEB ==================== -->
+    <section id="juegos" class="border-t border-slate-800/70 bg-slate-900/25 py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 sm:mb-12">
+          <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-gold">Entretenimiento Star</span>
+          <h2 class="mt-2 text-2xl sm:text-4xl font-bold text-white">Juegos Web</h2>
+          <p class="mt-2 max-w-xl text-sm sm:text-base text-slate-400">
+            Experiencias interactivas pensadas para disfrutar al instante desde el navegador sin descargas pesadas.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Tarjeta destacada: Bingo Web -->
+          <article class="glass-card lg:col-span-2 rounded-2xl p-6 sm:p-8 border-gold/30 relative overflow-hidden flex flex-col justify-between">
+            <div class="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-gold/10 blur-3xl"></div>
+
+            <div>
+              <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gold/15 border border-gold/40 text-gold">
+                  <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
+                  </svg>
+                </div>
+                <span class="rounded-full bg-gold/15 border border-gold/40 px-3.5 py-1 text-xs font-bold text-gold uppercase tracking-wide">Destacado</span>
+              </div>
+
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Bingo Web</h3>
+              <p class="mt-3 max-w-xl text-sm sm:text-base text-slate-300 leading-relaxed">
+                Juego web interactivo listo para jugar desde el navegador en móvil o PC. Ideal para compartir partidas rápidas y entretenidas con amigos, familia o comunidad.
+              </p>
+            </div>
+
+            <div class="mt-8 flex flex-col sm:flex-row gap-3.5">
+              <a
+                href="https://aiondogeapp6.github.io/Bingo-Web/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 px-6 py-3.5 text-sm sm:text-base font-bold text-night shadow-lg shadow-amber-500/20 transition hover:brightness-110"
+              >
+                Jugar ahora
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </a>
+              <button
+                type="button"
+                data-preview-url="https://aiondogeapp6.github.io/Bingo-Web/"
+                data-preview-title="Bingo Web"
+                class="open-preview-btn flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 rounded-xl border border-gold/40 bg-slate-800/80 px-6 py-3.5 text-sm sm:text-base font-semibold text-gold transition hover:bg-slate-800"
+              >
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+                Jugar en vista previa
+              </button>
+            </div>
+          </article>
+
+          <!-- Tarjeta discreta: Próximamente -->
+          <article class="rounded-2xl border border-dashed border-slate-700 bg-slate-900/40 p-6 sm:p-8 flex flex-col items-center justify-center text-center">
+            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-slate-800/90 text-slate-400">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+              </svg>
+            </div>
+            <span class="rounded-full bg-slate-800 px-3 py-1 text-xs font-semibold text-slate-300">Próximamente</span>
+            <h3 class="mt-3 text-lg font-bold text-slate-200">Nuevos Juegos Star</h3>
+            <p class="mt-2 text-sm text-slate-400">
+              Estamos preparando más minijuegos web y retos interactivos para seguir ampliando el ecosistema.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+<!-- ==================== SECCIÓN SERVICIOS DIGITALES ==================== -->
+    <section id="servicios" class="border-t border-slate-800/70 py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-cyanGlow">Soluciones a tu alcance</span>
+          <h2 class="mt-2 text-2xl sm:text-4xl font-bold text-white">Servicios Digitales</h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-400">
+            Llevamos la misma calidad y practicidad de nuestras propias herramientas a tu proyecto o negocio.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Servicio 1 -->
+          <div class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-500/15 text-cyanGlow">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-white">Páginas Web a Medida</h3>
+              <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+                Sitios rápidos, adaptables a móviles y orientados a mostrar tu marca, catálogo o servicios con presencia profesional.
+              </p>
+            </div>
+            <a href="#contacto" class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-cyanGlow hover:text-sky-300">
+              Solicitar información
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Servicio 2 -->
+          <div class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-sky-500/15 text-sky-300">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-white">Herramientas Digitales</h3>
+              <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+                Desarrollo de utilidades web como calendarios, controles de inventario, calculadoras y flujos pensados para ahorrar tiempo.
+              </p>
+            </div>
+            <a href="#contacto" class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-cyanGlow hover:text-sky-300">
+              Solicitar información
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Servicio 3 -->
+          <div class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gold/15 text-gold">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-white">Contenido Multimedia &amp; Juegos Web</h3>
+              <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+                Experiencias interactivas, minijuegos de navegador y recursos visuales diseñados para conectar y entretener a tu audiencia.
+              </p>
+            </div>
+            <a href="#contacto" class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-gold hover:text-yellow-300">
+              Solicitar información
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== CONTACTO Y FOOTER ==================== -->
+  <footer id="contacto" class="border-t border-slate-800 bg-[#080d19] py-14 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="glass-card rounded-2xl p-6 sm:p-10 text-center max-w-3xl mx-auto">
+        <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-gold">Contacto Oficial</span>
+        <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white">¿Tienes un proyecto o consulta?</h2>
+        <p class="mt-3 text-sm sm:text-base text-slate-300">
+          Escríbenos directamente a nuestro correo oficial homologado para páginas web, herramientas o colaboraciones.
+        </p>
+
+        <!-- Correo oficial + botones -->
+        <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a
+            href="mailto:star.aiondoge@gmail.com"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-slate-800 border border-slate-700 px-5 py-3 text-sm sm:text-base font-semibold text-cyanGlow transition hover:border-cyan-400/60 hover:bg-slate-800/80"
+          >
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            star.aiondoge@gmail.com
+          </a>
+
+          <button
+            id="copy-email-btn"
+            type="button"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-sky-400 px-5 py-3 text-sm sm:text-base font-bold text-night transition hover:brightness-110"
+          >
+            <svg id="copy-icon" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span id="copy-btn-text">Copiar correo</span>
+          </button>
+        </div>
+
+<!-- Feedback visual de copia -->
+        <p id="copy-feedback" class="mt-3 h-5 text-sm font-semibold text-emerald-400 opacity-0 transition-opacity duration-200" aria-live="polite">
+          ¡Correo copiado!
+        </p>
+      </div>
+
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-800/80 pt-8 text-xs sm:text-sm text-slate-400">
+        <p>&copy; 2026 Star / Aiondoge. Todos los derechos reservados.</p>
+        <div class="flex items-center gap-4">
+          <a href="#inicio" class="hover:text-cyanGlow transition">Inicio</a>
+          <a href="#herramientas" class="hover:text-cyanGlow transition">Herramientas</a>
+          <a href="#juegos" class="hover:text-cyanGlow transition">Juegos</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL DE VISTA PREVIA INTERACTIVA ==================== -->
+  <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 sm:p-6 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="flex h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-slate-700 bg-[#0d1526] shadow-2xl">
+      <!-- Barra superior del modal -->
+      <div class="flex items-center justify-between gap-3 border-b border-slate-800 px-4 py-3 sm:px-6">
+        <div class="min-w-0">
+          <h3 id="modal-title" class="truncate text-base sm:text-lg font-bold text-white">Vista previa</h3>
+          <p class="truncate text-xs text-slate-400">Si la app no carga por restricciones del navegador, ábrela en una pestaña nueva.</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a
+            id="modal-external-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500/20 border border-cyan-400/40 px-3 py-2 text-xs sm:text-sm font-semibold text-cyanGlow transition hover:bg-cyan-500 hover:text-night"
+          >
+            <span class="hidden sm:inline">Abrir en nueva pestaña</span>
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+          <button
+            id="close-modal-btn"
+            type="button"
+            class="inline-flex items-center justify-center rounded-lg border border-slate-700 bg-slate-800 p-2 text-slate-300 transition hover:border-red-400/50 hover:text-white"
+            aria-label="Cerrar vista previa"
+          >
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Contenedor del iframe -->
+      <div class="relative flex-1 bg-slate-950">
+        <!-- Indicador de carga -->
+        <div id="modal-loader" class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#0d1526]">
+          <div class="h-10 w-10 animate-spin rounded-full border-4 border-slate-700 border-t-cyanGlow"></div>
+          <p class="text-sm text-slate-300">Cargando aplicación...</p>
+        </div>
+
+        <iframe
+          id="modal-iframe"
+          src="about:blank"
+          title="Vista previa de aplicación"
+          class="h-full w-full border-0"
+          allow="fullscreen"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    (function () {
+      // --- Menú móvil ---
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function toggleMobileMenu(forceClose = false) {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        if (isOpen || forceClose) {
+          mobileMenu.classList.add('hidden');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        } else {
+          mobileMenu.classList.remove('hidden');
+          iconOpen.classList.add('hidden');
+          iconClose.classList.add('hidden');
+          iconClose.classList.remove('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'true');
+        }
+      }
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', () => toggleMobileMenu(false));
+      }
+
+      mobileNavLinks.forEach((link) => {
+        link.addEventListener('click', () => toggleMobileMenu(true));
+      });
+
+// --- Visor Modal de Vista Previa ---
+      const previewModal = document.getElementById('preview-modal');
+      const modalTitle = document.getElementById('modal-title');
+      const modalExternalLink = document.getElementById('modal-external-link');
+      const modalIframe = document.getElementById('modal-iframe');
+      const modalLoader = document.getElementById('modal-loader');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      const openPreviewButtons = document.querySelectorAll('.open-preview-btn');
+
+      function openPreviewModal(url, title) {
+        modalTitle.textContent = title || 'Vista previa';
+        modalExternalLink.href = url;
+        modalLoader.classList.remove('hidden');
+        modalIframe.src = url;
+        previewModal.classList.remove('hidden');
+        previewModal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+      }
+
+      function closePreviewModal() {
+        previewModal.classList.add('hidden');
+        previewModal.classList.remove('flex');
+        modalIframe.src = 'about:blank';
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      openPreviewButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const url = btn.getAttribute('data-preview-url');
+          const title = btn.getAttribute('data-preview-title');
+          if (url) openPreviewModal(url, title);
+        });
+      });
+
+      if (modalIframe) {
+        modalIframe.addEventListener('load', () => {
+          modalLoader.classList.add('hidden');
+        });
+      }
+
+      if (closeModalBtn) {
+        closeModalBtn.addEventListener('click', closePreviewModal);
+      }
+
+      // Cerrar al hacer clic fuera del contenedor del modal
+      if (previewModal) {
+        previewModal.addEventListener('click', (e) => {
+          if (e.target === previewModal) {
+            closePreviewModal();
+          }
+        });
+      }
+
+      // Cerrar con tecla Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !previewModal.classList.contains('hidden')) {
+          closePreviewModal();
+        }
+      });
+
+      // --- Copiar correo al portapapeles (compatible con iframe) ---
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      const copyBtnText = document.getElementById('copy-btn-text');
+      const copyFeedback = document.getElementById('copy-feedback');
+      const EMAIL_ADDRESS = 'star.aiondoge@gmail.com';
+      let copyTimeout = null;
+
+      function showCopySuccess() {
+        copyBtnText.textContent = '¡Copiado!';
+        copyFeedback.classList.remove('opacity-0');
+        clearTimeout(copyTimeout);
+        copyTimeout = setTimeout(() => {
+          copyBtnText.textContent = 'Copiar correo';
+          copyFeedback.classList.add('opacity-0');
+        }, 2600);
+      }
+
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', () => {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = EMAIL_ADDRESS;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'absolute';
+          tempInput.style.left = '-9999px';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+            showCopySuccess();
+          } catch (err) {
+            copyFeedback.textContent = EMAIL_ADDRESS;
+            copyFeedback.classList.remove('opacity-0');
+          } finally {
+            document.body.removeChild(tempInput);
+          }
+        });
+      }
+    })();
+  </script>
+
+<!-- ==================== FIREBASE SDK (Módulos ES v11.6.0) ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import { getAnalytics, isSupported as isAnalyticsSupported } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-analytics.js";
+    import { getAuth } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+    import { getFirestore } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBfWnrGVXszao3WkOkP7lwKid1Rf8HYLOA",
+      authDomain: "star-aiondoge.firebaseapp.com",
+      projectId: "star-aiondoge",
+      storageBucket: "star-aiondoge.firebasestorage.app",
+      messagingSenderId: "484417848670",
+      appId: "1:484417848670:web:2a079bb9976503bb9f7bcf",
+      measurementId: "G-8TYHTSKPNQ"
+    };
+
+    try {
+      // Inicialización principal de Firebase App, Auth y Firestore
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+
+      // Exposición global para futuros módulos
+      window.starFirebase = { app, auth, db };
+
+      // Inicialización segura de Analytics (evita errores por adblockers o entorno local)
+      try {
+        const analyticsReady = await isAnalyticsSupported();
+        if (analyticsReady) {
+          getAnalytics(app);
+        }
+      } catch (analyticsErr) {
+        console.warn("Firebase Analytics omitido en este entorno:", analyticsErr);
+      }
+
+      // Mostrar indicadores visuales "Firebase Conectado" en el encabezado
+      const statusDesktop = document.getElementById("firebase-status-desktop");
+      const statusMobile = document.getElementById("firebase-status-mobile");
+
+      if (statusDesktop) {
+        statusDesktop.classList.remove("hidden");
+        statusDesktop.classList.add("inline-flex");
+      }
+      if (statusMobile) {
+        statusMobile.classList.remove("hidden");
+        statusMobile.classList.add("flex");
+      }
+    } catch (error) {
+      console.error("Error al inicializar Firebase:", error);
+    }
+  </script>
+</body>
+</html>
